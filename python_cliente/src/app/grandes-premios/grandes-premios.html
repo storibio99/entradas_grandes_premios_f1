@@ -1,0 +1,47 @@
+<section class="listado-container">
+  <header class="listado-header">
+    <h2>Listado de Grandes Premios disponibles</h2>
+  </header>
+
+  <div class="gp-grid">
+    @for (gp of grandesPremios(); track gp.id) {
+      <article class="gp-card">
+        <div class="gp-card-content">
+          <div class="portada-wrapper">
+            <img
+              #img
+              class="portada-listado"
+              /* src="/static/imagenes/{{gp.id}}.jpg"  para hosting*/
+              src="/static/imagenes/{{gp.id}}.jpg"
+              alt="{{gp.nombre}}"
+              (error)="img.src='/static/imagen_por_defecto/sin_imagen.jpg'"
+              /* (error)="img.src='/static/imagen_por_defecto/sin_imagen.jpg'" para hosting*/
+            />
+          </div>
+
+          <div class="gp-title-block">
+            <h3>{{gp.nombre}}</h3>
+            <p class="gp-sub">{{gp.circuito}} · <strong>{{gp.pais}}</strong></p>
+          </div>
+
+          <div class="gp-specs">
+            <div class="spec-item">
+              <span class="spec-label">Fecha</span>
+              <span class="spec-value">{{gp.fecha}}</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Precio de entrada</span>
+              <span class="spec-value">{{gp.precio_entrada}} €</span>
+            </div>
+          </div>
+        </div>
+
+        <a class="enlace-detalles" (click)="mostrarDetalles(gp)">VER DETALLES</a>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        No hay Grandes Premios disponibles todavía.
+      </div>
+    }
+  </div>
+</section>

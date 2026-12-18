@@ -1,0 +1,186 @@
+:host {
+  --bg: #0f1115;
+  --surface: #181b21;
+  --surface-alt: #1f242d;
+  --border: #2a2f3a;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent: #e10600;
+
+  display: block;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+:host-context([data-theme="light"]),
+:host-context(body.light) {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --border: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --accent: #e10600;
+}
+
+.listado-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Cabecera */
+.listado-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.listado-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* Grid de tarjetas */
+.gp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.gp-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.gp-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  transform: translateY(-2px);
+}
+
+.gp-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+/* Imagen sin recortes */
+.portada-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0.35rem;
+  box-sizing: border-box;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portada-listado {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gp-card:hover .portada-listado {
+  transform: scale(1.03);
+}
+
+/* Título y circuito */
+.gp-title-block h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.gp-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* Bloque de fecha y precio */
+.gp-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spec-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.spec-value {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Botón Ver Detalles */
+.enlace-detalles {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.enlace-detalles:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .gp-grid {
+    grid-template-columns: 1fr;
+  }
+}

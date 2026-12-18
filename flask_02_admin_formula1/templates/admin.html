@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex F1 | Panel de Administración</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Titillium+Web:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: rgba(24, 24, 29, 0.8);
+      --surface-solid: #141419;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #e10600;
+      --accent-2: #ff6b00;
+      --glow: rgba(225, 6, 0, 0.25);
+    }
+
+    body.light-mode {
+      --bg: #f4f5f8;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --glow: rgba(225, 6, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Titillium Web', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    /* Fondo ambiental sutil */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.32;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--accent);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 340px;
+      height: 340px;
+      background: var(--accent-2);
+      bottom: -100px;
+      right: -70px;
+    }
+
+    .menu-incrustado {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Bienvenida */
+    .welcome-box {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .admin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .welcome-box h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-box p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Accesos directos de administración */
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .admin-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .admin-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(225, 6, 0, 0.2), rgba(255, 107, 0, 0.2));
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+    }
+
+    .admin-card h2 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      font-style: italic;
+      margin-bottom: 0.45rem;
+    }
+
+    .admin-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-family: 'Titillium Web', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 20px -5px var(--glow);
+    }
+
+    .btn-ghost {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-incrustado">
+    {% include "menu.html" %}
+  </div>
+
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="container">
+    <section class="welcome-box">
+      <span class="admin-pill"><span class="live-dot"></span> Control de Carrera · Back-Office</span>
+      <h1>Bienvenido a la <span class="gradient-text">Administración</span></h1>
+      <p>Panel de gestión de Apex F1 Paddock. Administra el calendario oficial de Grandes Premios, los usuarios registrados y las reservas de la plataforma.</p>
+    </section>
+
+    <section class="admin-grid">
+      <article class="admin-card">
+        <div>
+          <div class="card-icon">🏁</div>
+          <h2>Grandes Premios</h2>
+          <p>Consulta el calendario completo, actualiza estados de carrera, ganadores, vueltas rápidas o añade nuevos circuitos.</p>
+        </div>
+        <div class="card-actions">
+          <a href="/listar-grandes-premios" class="btn btn-primary">Ver listado</a>
+          <a href="/registrar-gran-premio" class="btn btn-ghost">+ Registrar GP</a>
+        </div>
+      </article>
+
+      <article class="admin-card">
+        <div>
+          <div class="card-icon">👤</div>
+          <h2>Usuarios</h2>
+          <p>Revisa los aficionados registrados, sus datos de contacto, circuito favorito y piloto preferido de la parrilla.</p>
+        </div>
+        <div class="card-actions">
+          <a href="/listar-usuarios" class="btn btn-primary">Ver usuarios</a>
+          <a href="/registrar-usuario" class="btn btn-ghost">+ Nuevo usuario</a>
+        </div>
+      </article>
+
+      <article class="admin-card">
+        <div>
+          <div class="card-icon">🎟️</div>
+          <h2>Reservas</h2>
+          <p>Gestiona las reservas registradas, consulta los datos de contacto, modifica asistentes o asigna Grandes Premios.</p>
+        </div>
+        <div class="card-actions">
+          <a href="/listar-reservas" class="btn btn-primary">Ver reservas</a>
+          <a href="/" class="btn btn-ghost">+ Nueva reserva</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Apex F1 Paddock · Panel de Administración</p>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        themeToggle.textContent = document.body.classList.contains('light-mode') ? '🌙' : '☀️';
+      });
+    }
+  </script>
+</body>
+</html>

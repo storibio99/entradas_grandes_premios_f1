@@ -1,0 +1,360 @@
+<style>
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .admin-form-container {
+    max-width: 760px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+  }
+
+  .admin-form-container h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .form-group label span.req {
+    color: var(--accent);
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .form-group small {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .form-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.85rem;
+  }
+
+  .btn-submit {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-submit:hover {
+    opacity: 0.9;
+  }
+
+  .btn-cancel {
+    text-decoration: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-cancel:hover {
+    color: var(--text);
+    border-color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .menu-incrustado {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+  }
+
+  .file-upload-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.1rem;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .file-upload-box:hover,
+  .file-upload-box:focus-within {
+    border-color: var(--accent);
+  }
+
+  .form-group input[type="file"] {
+    padding: 0;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .form-group input[type="file"]::file-selector-button {
+    margin-right: 0.85rem;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .form-group input[type="file"]::file-selector-button:hover {
+    opacity: 0.9;
+  }
+
+</style>
+
+<section class="admin-form-container">
+  <div class="menu-incrustado">
+    {% include "menu.html" %}
+  </div>
+
+  <h2 style="padding-top: 10px;">Registrar Gran Premio</h2>
+
+  <div style="color: #e10600; margin: 10px;">
+    {{error}}
+  </div>
+
+  <form action="/guardar-nuevo-gran-premio" method="POST" enctype="multipart/form-data">
+    <div class="form-grid">
+
+      <!-- portada -->
+      <div class="form-group full-width">
+        <label for="portada">Imagen de portada</label>
+        <div class="file-upload-box">
+          <input type="file" id="portada" name="portada" />
+          <small>Formatos admitidos: JPG, PNG o WEBP (proporción recomendada 16:9)</small>
+        </div>
+      </div>
+
+      <!-- nombre TEXT NOT NULL -->
+      <div class="form-group full-width">
+        <label for="nombre">Nombre del Gran Premio <span class="req">*</span></label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Ej. Gran Premio de España"
+          required
+        />
+      </div>
+
+      <!-- circuito TEXT NOT NULL -->
+      <div class="form-group">
+        <label for="circuito">Circuito <span class="req">*</span></label>
+        <input
+          type="text"
+          id="circuito"
+          name="circuito"
+          placeholder="Ej. Circuit de Barcelona-Catalunya"
+          required
+        />
+      </div>
+
+      <!-- pais TEXT NOT NULL -->
+      <div class="form-group">
+        <label for="pais">País <span class="req">*</span></label>
+        <input
+          type="text"
+          id="pais"
+          name="pais"
+          placeholder="Ej. España"
+          required
+        />
+      </div>
+
+      <!-- fecha TEXT NOT NULL (YYYY-MM-DD) -->
+      <div class="form-group">
+        <label for="fecha">Fecha de la carrera <span class="req">*</span></label>
+        <input
+          type="date"
+          id="fecha"
+          name="fecha"
+          required
+        />
+      </div>
+
+      <!-- estado TEXT NOT NULL DEFAULT 'programado' -->
+      <div class="form-group">
+        <label for="estado">Estado <span class="req">*</span></label>
+        <select id="estado" name="estado" required>
+          <option value="programado" selected>Programado</option>
+          <option value="en_curso">En curso</option>
+          <option value="finalizado">Finalizado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+
+      <!-- vueltas INTEGER NOT NULL CHECK (vueltas > 0) -->
+      <div class="form-group">
+        <label for="vueltas">Número de vueltas <span class="req">*</span></label>
+        <input
+          type="number"
+          id="vueltas"
+          name="vueltas"
+          min="1"
+          step="1"
+          placeholder="Ej. 66"
+          required
+        />
+      </div>
+
+      <!-- longitud_km REAL (Opcional) -->
+      <div class="form-group">
+        <label for="longitud_km">Longitud del circuito (km)</label>
+        <input
+          type="number"
+          id="longitud_km"
+          name="longitud_km"
+          min="0"
+          step="0.001"
+          placeholder="Ej. 4.657"
+        />
+      </div>
+
+      <!-- precio_entrada INTEGER (Opcional) -->
+      <div class="form-group">
+        <label for="precio_entrada">Precio de entrada (€)</label>
+        <input
+          type="number"
+          id="precio_entrada"
+          name="precio_entrada"
+          min="0"
+          step="1"
+          placeholder="Ej. 320"
+        />
+      </div>
+
+      <!-- ganador TEXT (Opcional) -->
+      <div class="form-group">
+        <label for="ganador">Ganador</label>
+        <input
+          type="text"
+          id="ganador"
+          name="ganador"
+          placeholder="Opcional (si ya ha finalizado)"
+        />
+      </div>
+
+      <!-- vuelta_rapida TEXT (Opcional) -->
+      <div class="form-group full-width">
+        <label for="vuelta_rapida">Vuelta rápida</label>
+        <input
+          type="text"
+          id="vuelta_rapida"
+          name="vuelta_rapida"
+          placeholder="Ej. 1:16.330 - Max Verstappen"
+        />
+      </div>
+    </div>
+
+    <!-- FOTO 2 (opcional) -->
+      <div class="form-group full-width" style="margin-top: 10px;">
+        <label for="portada">Foto 2</label>
+        <div class="file-upload-box">
+          <input type="file" id="foto2" name="foto2" />
+          <small>Formatos admitidos: JPG, PNG o WEBP (proporción recomendada 16:9)</small>
+        </div>
+      </div>
+
+      <!-- FOTO 3 (opcional) -->
+      <div class="form-group full-width" style="margin-top: 10px;">
+        <label for="portada">Foto 3</label>
+        <div class="file-upload-box">
+          <input type="file" id="foto3" name="foto3" />
+          <small>Formatos admitidos: JPG, PNG o WEBP (proporción recomendada 16:9)</small>
+        </div>
+      </div>
+
+
+      <!-- FOTO 4 (opcional) -->
+      <div class="form-group full-width" style="margin-top: 10px;">
+        <label for="portada">Foto 4</label>
+        <div class="file-upload-box">
+          <input type="file" id="foto4" name="foto4" />
+          <small>Formatos admitidos: JPG, PNG o WEBP (proporción recomendada 16:9)</small>
+        </div>
+      </div>
+
+
+      <!-- FOTO 5 (opcional) -->
+      <div class="form-group full-width" style="margin-top: 10px;">
+        <label for="portada">Foto 5</label>
+        <div class="file-upload-box">
+          <input type="file" id="foto5" name="foto5" />
+          <small>Formatos admitidos: JPG, PNG o WEBP (proporción recomendada 16:9)</small>
+        </div>
+      </div>
+
+    <div class="form-actions">
+      <a href="listar-grandes-premios" class="btn-cancel">Cancelar</a>
+      <button type="submit" class="btn-submit">Guardar Gran Premio</button>
+    </div>
+  </form>
+</section>

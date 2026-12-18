@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listado de Grandes Premios - Admin</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-alt: #1f242d;
+      --border: #2a2f3a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #e10600;
+    }
+
+    [data-theme="light"],
+    body.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #d1d5db;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #e10600;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .menu-incrustado {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    .admin-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Cabecera de la sección */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .btn-nuevo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-nuevo:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Grid de tarjetas */
+    .gp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gp-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gp-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: translateY(-2px);
+    }
+
+    /* Fila superior de la tarjeta: ID, Estado y Precio */
+    .gp-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gp-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .gp-id {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .badge-estado {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .estado-programado {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .estado-en_curso {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .estado-finalizado {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .estado-cancelado {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .gp-precio {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    /* Título y circuito */
+    .gp-title-block h2 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .gp-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Datos técnicos */
+    .gp-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+    }
+
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .spec-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Resultados (Ganador y Vuelta rápida) */
+    .gp-results {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .result-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .result-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .gp-grid {
+        grid-template-columns: 1fr;
+      }
+      .gp-specs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gp-image-wrapper {
+  margin-top: 0.85rem;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0.4rem;
+  box-sizing: border-box;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gp-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gp-card:hover .gp-image-wrapper img {
+  transform: scale(1.04);
+}
+  </style>
+</head>
+<body>
+
+  <div class="menu-incrustado">
+    {% include "menu.html" %}
+  </div>
+
+  <main class="admin-container">
+    <div class="list-header">
+      <h1>Listado de Grandes Premios</h1>
+      <a href="/registrar-gran-premio" class="btn-nuevo">+ Registrar nuevo Gran Premio</a>
+    </div>
+
+    {% if data %}
+      <div class="gp-grid">
+        {% for g in data %}
+          <article class="gp-card">
+            <div>
+              <div class="gp-card-top">
+                <div class="gp-meta-left">
+                  <span class="gp-id">#{{ g.id }}</span>
+                  <span class="badge-estado estado-{{ g.estado }}">
+                    {{ g.estado.replace('_', ' ') }}
+                  </span>
+                </div>
+                <span class="gp-precio">
+                  {% if g.precio_entrada is not none %}
+                    {{ g.precio_entrada }} €
+                  {% else %}
+                    Sin precio
+                  {% endif %}
+                </span>
+              </div>
+
+              <div class="gp-image-wrapper">
+                <img src="static/imagenes/{{ g.id }}.jpg" alt="{{ g.nombre }}" loading="lazy"
+                onerror="this.onerror=null;this.src='static/imagen_por_defecto/sin_imagen.jpg';">
+              </div>
+            
+
+              <div class="gp-title-block" style="margin-top: 0.85rem;">
+                <h2>{{ g.nombre }}</h2>
+                <p class="gp-sub">{{ g.circuito }} · <strong>{{ g.pais }}</strong></p>
+              </div>
+            </div>
+
+            <div class="gp-specs">
+              <div class="spec-item">
+                <span class="spec-label">Fecha</span>
+                <span class="spec-value">{{ g.fecha }}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Vueltas</span>
+                <span class="spec-value">{{ g.vueltas }}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Longitud</span>
+                <span class="spec-value">
+                  {% if g.longitud_km is not none %}
+                    {{ g.longitud_km }} km
+                  {% else %}
+                    —
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+
+            <div class="gp-results">
+              <div class="result-box">
+                <span>Ganador</span>
+                <strong>{{ g.ganador or '—' }}</strong>
+              </div>
+              <div class="result-box">
+                <span>Vuelta rápida</span>
+                <strong>{{ g.vuelta_rapida or '—' }}</strong>
+              </div>
+            </div>
+
+            <div style="margin-top: 1rem; display: flex; justify-content: space-between; gap: 0.5rem;">
+              <div class="spec-item">
+                <a href="/editar-gran-premio/{{ g.id }}" class="btn-nuevo">+ Editar</a>
+              </div>
+              <div class="spec-item">
+                <a href="/borrar-gran-premio/{{ g.id }}" class="btn-nuevo">- Borrar</a>
+              </div>
+              
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        No hay Grandes Premios registrados todavía.
+      </div>
+    {% endif %}
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<section class="reserva-form-container">
+  <h2 class="reserva-titulo">Introduce tus datos para hacer una reserva</h2>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" [(ngModel)]="reserva.nombre">
+    </div>
+
+    <div class="form-group">
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" type="text" [(ngModel)]="reserva.apellidos">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" [(ngModel)]="reserva.email">
+    </div>
+
+    <div class="form-group">
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" type="tel" [(ngModel)]="reserva.telefono">
+    </div>
+
+    <div class="form-group full-width">
+      <label for="numero_tarjeta">DNI</label>
+      <input id="dni" type="text" inputmode="numeric" maxlength="10" [(ngModel)]="reserva.dni">
+    </div>
+
+    <div class="form-group full-width">
+      <label for="numero_tarjeta">Número de tarjeta</label>
+      <input id="numero_tarjeta" type="text" inputmode="numeric" maxlength="19" [(ngModel)]="reserva.numero_tarjeta">
+    </div>
+
+    <div class="form-group">
+      <label for="pass">Contraseña</label>
+      <input id="pass" type="password" [(ngModel)]="reserva.pass">
+    </div>
+
+    <div class="form-group">
+      <label for="cant_personas">Cantidad de personas</label>
+      <input id="cant_personas" type="number" min="1" [(ngModel)]="reserva.cant_presonas">
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" class="btn-submit" (click)="registrarReserva()">REGISTRAR RESERVA</button>
+  </div>
+</section>

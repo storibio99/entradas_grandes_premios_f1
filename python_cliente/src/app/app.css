@@ -1,0 +1,132 @@
+:host {
+  --bg: #0f1115;
+  --surface: #181b21;
+  --surface-alt: #1f242d;
+  --border: #2a2f3a;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent: #e10600;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+:host-context([data-theme="light"]),
+:host-context(body.light) {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-alt: #f9fafb;
+  --border: #d1d5db;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --accent: #e10600;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.titulo {
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--text);
+  border-left: 4px solid var(--accent);
+  padding-left: 0.85rem;
+  line-height: 1.2;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0.95rem 1rem;
+  }
+
+  .titulo {
+    font-size: 1.15rem;
+  }
+}
+
+
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--text);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.admin-link:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.admin-link:active {
+  transform: translateY(1px);
+}
+
+.admin-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    padding: 0.95rem 1rem;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .titulo {
+    font-size: 1.15rem;
+  }
+
+  .admin-link {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.72rem;
+  }
+}

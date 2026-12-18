@@ -1,0 +1,73 @@
+<section class="detalle-container">
+  <header class="detalle-header">
+    <h2>Detalles del gran premio seleccionado</h2>
+  </header>
+
+  <article class="detalle-card">
+    <div class="detalle-hero">
+      <div class="portada-wrapper">
+        <!-- Para hosting:
+             src="/static/imagenes/{{gran_premio().id}}.jpg"
+             (error)="img.src='/static/imagen_por_defecto/sin_imagen.jpg'" -->
+        <img
+          #img
+          class="portada-detalle"
+          src="/static/imagenes/{{gran_premio().id}}.jpg"
+          alt="{{gran_premio().nombre}}"
+          (error)="img.src='/static/imagen_por_defecto/sin_imagen.jpg'"
+        />
+      </div>
+
+      <div class="detalle-info">
+        <span class="estado-badge">{{gran_premio().estado}}</span>
+
+        <div class="gp-title-block">
+          <h1>{{gran_premio().nombre}}</h1>
+          <p class="gp-sub">
+            {{gran_premio().circuito}} · <strong>{{gran_premio().pais}}</strong>
+          </p>
+        </div>
+
+        <div class="gp-specs-principales">
+          <div class="spec-item">
+            <span class="spec-label">Fecha</span>
+            <span class="spec-value">{{gran_premio().fecha}}</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Precio de entrada</span>
+            <span class="spec-value precio-destacado">{{gran_premio().precio_entrada}} €</span>
+          </div>
+        </div>
+
+        <button (click)="registrarReserva(gran_premio().id)" type="button" class="btn-apuntarse">
+          APUNTARME AL GRAN PREMIO
+        </button>
+      </div>
+    </div>
+
+    <div class="detalle-divider"></div>
+
+    <div class="detalle-specs-grid">
+      <div class="spec-box">
+        <span class="spec-label">Vueltas</span>
+        <span class="spec-value">{{gran_premio().vueltas}}</span>
+      </div>
+
+      <div class="spec-box">
+        <span class="spec-label">Longitud</span>
+        <span class="spec-value">{{gran_premio().longitud}}</span>
+      </div>
+
+      <div class="spec-box">
+        <span class="spec-label">Ganador</span>
+        <span class="spec-value">{{gran_premio().ganador}}</span>
+      </div>
+
+      <div class="spec-box">
+        <span class="spec-label">Vuelta rápida</span>
+        <span class="spec-value">{{gran_premio().vuelta_rapida}}</span>
+      </div>
+    </div>
+    <a (click)="volver()" class="btn-apuntarse" style="text-align: center;">VOLVER AL LISTADO</a>
+  </article>
+</section>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Reserva - Admin</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-alt: #1f242d;
+      --border: #2a2f3a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #e10600;
+    }
+
+    [data-theme="light"],
+    body.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #d1d5db;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #e10600;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .menu-incrustado {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    .admin-form-container {
+      max-width: 760px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-header h2 {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    .gp-id-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .form-error {
+      background: rgba(225, 6, 0, 0.12);
+      border: 1px solid rgba(225, 6, 0, 0.4);
+      color: #f87171;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .form-group label span.req {
+      color: var(--accent);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group small {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .form-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.85rem;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      text-decoration: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-cancel:hover {
+      color: var(--text);
+      border-color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .admin-form-container {
+        margin: 1rem;
+        padding: 1.35rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-incrustado">
+    {% include "menu.html" %}
+  </div>
+
+  <section class="admin-form-container">
+    <div class="form-header">
+      <h2>Editar Reserva</h2>
+      <span class="gp-id-badge">Reserva #{{ reserva.id }}</span>
+    </div>
+
+    {% if error %}
+      <div class="form-error">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form action="/actualizar-reserva" method="POST">
+      <input type="hidden" name="id" value="{{ reserva.id }}" />
+
+      <div class="form-grid">
+
+        <!-- Gran Premio asociado -->
+        <div class="form-group full-width">
+  <label for="id_gran_premio">Gran Premio <span class="req">*</span></label>
+  <select id="id_gran_premio" name="id_gran_premio" required>
+    <option value="" disabled {% if not reserva.id_gran_premio %}selected{% endif %}>
+      Selecciona un Gran Premio
+    </option>
+    {% for gp in grandes_premios %}
+      <option value="{{ gp.id }}" {% if gp.id|string == reserva.id_gran_premio|string %}selected{% endif %}>
+        {{ gp.nombre }} · {{ gp.circuito }} ({{ gp.fecha }})
+      </option>
+    {% endfor %}
+  </select>
+</div>
+
+        <!-- nombre -->
+        <div class="form-group">
+          <label for="nombre">Nombre <span class="req">*</span></label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            value="{{ reserva.nombre }}"
+            placeholder="Ej. Carlos"
+            required
+          />
+        </div>
+
+        <!-- apellidos -->
+        <div class="form-group">
+          <label for="apellidos">Apellidos <span class="req">*</span></label>
+          <input
+            type="text"
+            id="apellidos"
+            name="apellidos"
+            value="{{ reserva.apellidos }}"
+            placeholder="Ej. Sainz Vázquez"
+            required
+          />
+        </div>
+
+        <!-- email -->
+        <div class="form-group">
+          <label for="email">Email <span class="req">*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ reserva.email }}"
+            placeholder="cliente@ejemplo.com"
+            required
+          />
+        </div>
+
+        <!-- telefono -->
+        <div class="form-group">
+          <label for="telefono">Teléfono <span class="req">*</span></label>
+          <input
+            type="tel"
+            id="telefono"
+            name="telefono"
+            value="{{ reserva.telefono }}"
+            placeholder="Ej. 600123456"
+            required
+          />
+        </div>
+
+        <!-- cant_personas -->
+        <div class="form-group">
+          <label for="cant_personas">Cantidad de personas <span class="req">*</span></label>
+          <input
+            type="number"
+            id="cant_personas"
+            name="cant_personas"
+            min="1"
+            step="1"
+            value="{{ reserva.cant_personas }}"
+            required
+          />
+        </div>
+
+        <!-- numero_tarjeta -->
+        <div class="form-group">
+          <label for="numero_tarjeta">Número de tarjeta <span class="req">*</span></label>
+          <input
+            type="text"
+            id="numero_tarjeta"
+            name="numero_tarjeta"
+            value="{{ reserva.numero_tarjeta or '' }}"
+            required
+          />
+        </div>
+
+        <!-- pass -->
+        <div class="form-group full-width">
+          <label for="pass">Pass / Código de acceso <span class="req">*</span></label>
+          <input
+            type="text"
+            id="pass"
+            name="pass"
+            value="{{ reserva['pass'] if reserva['pass'] is not none else '' }}"
+            required
+          />
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <a href="/listar-reservas" class="btn-cancel">Cancelar</a>
+        <button type="submit" class="btn-submit">Guardar Cambios</button>
+      </div>
+    </form>
+  </section>
+
+</body>
+</html>

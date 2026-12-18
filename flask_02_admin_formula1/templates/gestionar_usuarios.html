@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listado de Usuarios - Admin</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b21;
+      --surface-alt: #1f242d;
+      --border: #2a2f3a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #e10600;
+    }
+
+    [data-theme="light"],
+    body.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-alt: #f9fafb;
+      --border: #d1d5db;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #e10600;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .menu-incrustado {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+    }
+
+    .admin-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* Cabecera de la sección */
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .list-header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .btn-nuevo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-nuevo:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* Grid de tarjetas */
+    .user-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .user-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .user-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: translateY(-2px);
+    }
+
+    /* Fila superior de la tarjeta: ID y Edad */
+    .user-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .user-id {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .user-edad {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    /* Nombre y correo */
+    .user-title-block h2 {
+      margin: 0 0 0.3rem 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .user-email {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    /* Teléfono */
+    .user-contact {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contact-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Favoritos (Circuito y Piloto) */
+    .user-favorites {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .fav-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .fav-box strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      .user-grid {
+        grid-template-columns: 1fr;
+      }
+      .user-favorites {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="menu-incrustado">
+    {% include "menu.html" %}
+  </div>
+
+  <main class="admin-container">
+    <div class="list-header">
+      <h1>Listado de Usuarios</h1>
+      <a href="/registrar-usuario" class="btn-nuevo">+ Registrar nuevo Usuario</a>
+    </div>
+
+    {% if data %}
+      <div class="user-grid">
+        {% for u in data %}
+          <article class="user-card">
+            <div>
+              <div class="user-card-top">
+                <span class="user-id">#{{ u.id }}</span>
+                <span class="user-edad">{{ u.edad }} años</span>
+              </div>
+
+              <div class="user-title-block" style="margin-top: 0.85rem;">
+                <h2>{{ u.nombre }}</h2>
+                <p class="user-email">{{ u.email }}</p>
+              </div>
+            </div>
+
+            <div class="user-contact">
+              <span class="contact-label">Teléfono</span>
+              <span class="contact-value">{{ u.telefono or '—' }}</span>
+            </div>
+
+            <div class="user-favorites">
+              <div class="fav-box">
+                <span>Circuito favorito</span>
+                <strong>{{ u.circuito_favorito or '—' }}</strong>
+              </div>
+              <div class="fav-box">
+                <span>Piloto favorito</span>
+                <strong>{{ u.piloto_favorito or '—' }}</strong>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        No hay usuarios registrados todavía.
+      </div>
+    {% endif %}
+  </main>
+
+</body>
+</html>
